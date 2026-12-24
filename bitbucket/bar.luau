@@ -3,6 +3,8 @@
 local model = require("./lib/model.luau")
 
 local PANEL = "diegobarrosa/bitbucket:panel"
+-- isVertical() is false while the script loads; the real value arrives with update() after layout.
+local vertical = false
 
 local function render()
 	local snap = noctalia.state.get("snapshot") or { status = "loading" }
@@ -19,10 +21,17 @@ local function render()
 		table.insert(children, ui.label({ text = view.text, color = view.textColor, fontWeight = "semibold" }))
 	end
 	-- A side bar is only as wide as its thickness: stack glyph and count.
-	local container = barWidget.isVertical() and ui.column or ui.row
+	local container = vertical and ui.column or ui.row
 	barWidget.render(container({ gap = 4, align = "center", justify = "center" }, children))
 	barWidget.setTooltip(#view.tooltip > 0 and view.tooltip or nil)
 	barWidget.setVisible(view.visible)
+end
+
+function update()
+	if barWidget.isVertical() ~= vertical then
+		vertical = not vertical
+		render()
+	end
 end
 
 function onClick()
