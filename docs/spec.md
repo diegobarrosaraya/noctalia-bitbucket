@@ -41,7 +41,8 @@ flowchart LR
   - `error` if a build failed
   - `tertiary` if a build is in progress
   - the widget's normal color otherwise
-- The count is `primary` when it is above 0.
+- With no build state, the glyph is `primary` when the count is above 0.
+- The count always has the same color as the glyph.
 - Other states:
 
   | State | Shows |
@@ -56,7 +57,7 @@ flowchart LR
 
 ## What the panel lists
 
-The panel opens near the click, attached to the bar, with `height = "content"` and `max_height = 640`.
+The panel floats and opens near the click, next to the bar, with `height = "content"` and `max_height = 640`.
 
 - **Header:** title, refresh button, settings button (`noctalia.openSettings()`), close button, and "Updated HH:MM".
 - **Sections**, in this order. An empty section is hidden.

@@ -173,16 +173,17 @@ function M.barView(snap, opts, tr)
 	elseif status == "offline" then
 		view.glyph = "wifi-off"
 	else
-		view.glyphColor = snap.worst
-		if counts.waiting > 0 then
-			view.textColor = "primary"
-		end
+		-- A build state outranks the waiting highlight.
+		view.glyphColor = snap.worst or (counts.waiting > 0 and "primary" or nil)
 		if snap.partial then
 			view.text ..= "!"
 		elseif opts.hideWhenZero and counts.waiting == 0 then
 			view.visible = false
 		end
 	end
+
+	-- Glyph and count read as one item, so they share a color.
+	view.textColor = view.glyphColor
 
 	local rows = view.tooltip
 	if status == "ok" or status == "offline" then

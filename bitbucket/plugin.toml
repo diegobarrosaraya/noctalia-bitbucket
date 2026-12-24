@@ -126,6 +126,6 @@ entry = "panel.luau"
 width = 520
 height = "content"
 max_height = 640
-placement = "attached"
+placement = "floating"
 position = "auto"
 open_near_click = true
