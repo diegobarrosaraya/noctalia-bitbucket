@@ -2,6 +2,8 @@
 
 A [Noctalia](https://docs.noctalia.dev) shell plugin that shows Bitbucket Cloud pull requests waiting on your review, for one or more accounts. The plugin itself lives in [`bitbucket/`](bitbucket/README.md), shaped like a [community-plugins](https://github.com/noctalia-dev/community-plugins) entry.
 
+![Bitbucket panel and bar widget](bitbucket/thumbnail.webp)
+
 Design: [docs/spec.md](docs/spec.md). API research with sources: [docs/research.md](docs/research.md).
 
 ## Install without Nix
