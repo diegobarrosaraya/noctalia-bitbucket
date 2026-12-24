@@ -1,0 +1,131 @@
+id = "diegobarrosa/bitbucket"
+name = "Bitbucket"
+version = "0.1.0"
+# 47 secret settings, 48 onSuspend/onResume in the service.
+plugin_api = 48
+author = "diegobarrosa"
+license = "MIT"
+icon = "brand-bitbucket"
+description = "Bitbucket Cloud pull requests waiting on your review, with build state, for one or more accounts."
+tags = ["bar", "panel", "service", "development"]
+dependencies = ["xdg-open"]
+
+[[setting]]
+key = "accounts_file"
+type = "file"
+extensions = [".json"]
+label_key = "settings.accounts_file.label"
+description_key = "settings.accounts_file.description"
+default = ""
+
+[[setting]]
+key = "email"
+type = "string"
+label_key = "settings.email.label"
+description_key = "settings.email.description"
+default = ""
+
+[[setting]]
+key = "token"
+type = "string"
+secret = true
+label_key = "settings.token.label"
+description_key = "settings.token.description"
+default = ""
+
+[[setting]]
+key = "token_file"
+type = "file"
+label_key = "settings.token_file.label"
+description_key = "settings.token_file.description"
+default = ""
+
+[[setting]]
+key = "token_command"
+type = "string_list"
+label_key = "settings.token_command.label"
+description_key = "settings.token_command.description"
+default = []
+
+[[setting]]
+key = "workspaces"
+type = "string_list"
+label_key = "settings.workspaces.label"
+description_key = "settings.workspaces.description"
+default = []
+
+[[setting]]
+key = "repositories"
+type = "string_list"
+label_key = "settings.repositories.label"
+description_key = "settings.repositories.description"
+default = []
+
+[[setting]]
+key = "refresh_interval"
+type = "int"
+label_key = "settings.refresh_interval.label"
+description_key = "settings.refresh_interval.description"
+default = 300
+min = 120
+max = 3600
+step = 30
+
+[[setting]]
+key = "max_repositories"
+type = "int"
+label_key = "settings.max_repositories.label"
+description_key = "settings.max_repositories.description"
+default = 25
+min = 1
+max = 100
+advanced = true
+
+[[setting]]
+key = "show_waiting"
+type = "bool"
+label_key = "settings.show_waiting.label"
+default = true
+
+[[setting]]
+key = "show_mine"
+type = "bool"
+label_key = "settings.show_mine.label"
+default = true
+
+[[setting]]
+key = "show_reviewed"
+type = "bool"
+label_key = "settings.show_reviewed.label"
+default = true
+
+[[setting]]
+key = "show_builds"
+type = "bool"
+label_key = "settings.show_builds.label"
+description_key = "settings.show_builds.description"
+default = true
+
+[[service]]
+id = "service"
+entry = "service.luau"
+
+[[widget]]
+id = "bar"
+entry = "bar.luau"
+
+  [[widget.setting]]
+  key = "hide_when_zero"
+  type = "bool"
+  label_key = "settings.hide_when_zero.label"
+  default = false
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 520
+height = "content"
+max_height = 640
+placement = "attached"
+position = "auto"
+open_near_click = true

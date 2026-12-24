@@ -1,0 +1,98 @@
+{
+  "settings": {
+    "accounts_file": {
+      "label": "Accounts file",
+      "description": "JSON file with one or more accounts. When set, the single-account settings below are ignored. See the README for the format."
+    },
+    "email": {
+      "label": "Atlassian account email",
+      "description": "Optional. With an email the token is sent with Basic auth, without one as a Bearer token."
+    },
+    "token": {
+      "label": "API token",
+      "description": "Bitbucket API token with the scopes read:user, read:workspace, read:repository and read:pullrequest (all :bitbucket). Used only when no token command, BITBUCKET_API_TOKEN or token file is set."
+    },
+    "token_file": {
+      "label": "Token file",
+      "description": "File that holds only the API token, for example a sops or agenix secret. Takes precedence over the API token setting."
+    },
+    "token_command": {
+      "label": "Token command",
+      "description": "Program and arguments that print the API token, one item each, for example secret-tool, lookup, service, bitbucket. Runs without a shell. Takes precedence over every other token source."
+    },
+    "workspaces": {
+      "label": "Workspaces",
+      "description": "Workspace slugs to include. Empty means every workspace the token can see."
+    },
+    "repositories": {
+      "label": "Repositories to scan for reviews",
+      "description": "workspace/repo entries. Bitbucket has no endpoint for review requests, so each repository costs one request per refresh. Empty means the most recently updated repositories."
+    },
+    "refresh_interval": {
+      "label": "Refresh interval (seconds)",
+      "description": "Time between refreshes. Bitbucket allows 1,000 requests per hour per account; the plugin slows down by itself if a refresh would use more than half of that."
+    },
+    "max_repositories": {
+      "label": "Maximum repositories to scan",
+      "description": "Cap on repositories checked for review requests, per account, when no repositories are listed."
+    },
+    "show_waiting": { "label": "Show pull requests waiting on you" },
+    "show_mine": { "label": "Show your pull requests" },
+    "show_reviewed": { "label": "Show pull requests you reviewed" },
+    "show_builds": {
+      "label": "Show build state",
+      "description": "Fetch the build state of your own pull requests. Costs one request per pull request whose build is still running or new."
+    },
+    "hide_when_zero": { "label": "Hide when nothing waits on you" }
+  },
+  "section": {
+    "waiting": "Waiting on you",
+    "mine": "Your pull requests",
+    "reviewed": "Reviewed by you"
+  },
+  "review": {
+    "none": "Not reviewed",
+    "approved": "Approved",
+    "changes": "Changes requested",
+    "author": "Author"
+  },
+  "panel": {
+    "title": "Bitbucket",
+    "updated": "Updated {time}",
+    "refresh": "Refresh",
+    "settings": "Settings",
+    "close": "Close",
+    "retry": "Retry",
+    "empty": "No open pull requests",
+    "loading": "Loading pull requests",
+    "more": "and {count} more",
+    "draft": "Draft",
+    "approvals": "{approved}/{total} approved",
+    "changes": "{count} changes requested",
+    "copied": "Link copied",
+    "copied_body": "xdg-open is not installed, so the link was copied to the clipboard.",
+    "setup": "Add a Bitbucket API token in the plugin settings. It needs the scopes read:user, read:workspace, read:repository and read:pullrequest.",
+    "open_settings": "Open settings"
+  },
+  "tooltip": {
+    "waiting": "Waiting on you",
+    "mine": "Your pull requests",
+    "updated": "Updated",
+    "stretched": "Refresh slowed to {seconds}s to stay within the rate limit"
+  },
+  "err": {
+    "offline": "Bitbucket is unreachable",
+    "rate": "Rate limited by Bitbucket, retrying later",
+    "server": "Bitbucket returned an error",
+    "auth": "The API token was rejected",
+    "scope": "The token is missing a scope or access. Needed: read:user, read:workspace, read:repository, read:pullrequest",
+    "gone": "Bitbucket changed this API, update the plugin",
+    "decode": "Unexpected response from Bitbucket",
+    "timeout": "The request timed out",
+    "token_command": "The token command failed",
+    "token_file": "The token file is unreadable or empty",
+    "no_token": "No API token set",
+    "accounts": "Accounts file: {detail}",
+    "shell_offline": "Offline mode is on"
+  }
+}
