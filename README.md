@@ -20,7 +20,7 @@ The flake exports `packages.<system>.default` (a Noctalia path source) and `home
 
 ```nix
 {
-  inputs.noctalia-bitbucket.url = "github:<owner>/noctalia-bitbucket";
+  inputs.noctalia-bitbucket.url = "github:diegobarrosaraya/noctalia-bitbucket";
 
   # in your home-manager configuration
   imports = [ inputs.noctalia-bitbucket.homeManagerModules.default ];

@@ -273,7 +273,7 @@ The plugin repo has a `flake.nix`:
 
 ## Decisions (Diego, 2026-12-24)
 
-1. **nix-config input:** `git+file:///home/diego/Projects/Personal/noctalia-bitbucket` until the repo is published, then GitHub.
+1. **nix-config input:** `github:diegobarrosaraya/noctalia-bitbucket`. It was a local `git+file:` input until the repo was published on 2026-12-24.
 2. **Token location:** work account, following the multi-account pattern in nix-private-config. Several accounts are supported.
 3. **Plugin id:** `diegobarrosa/bitbucket`.
 4. **Packaging:** the plugin flake's own package and home-manager module. No `pkgs/` file in nix-config.

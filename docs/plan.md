@@ -155,7 +155,7 @@ The host is passed in as `{ http, now, after, log }`.
    - You add `bitbucket-token-<name>` to the client's `secrets/accounts.yaml` with `sops`.
    - Check that the private flake still evaluates.
 2. **nix-config:**
-   - Add the input `git+file:///home/diego/Projects/Personal/noctalia-bitbucket`.
+   - Add the input `github:diegobarrosaraya/noctalia-bitbucket`.
    - Import the module in `umbriel/default.nix`, set `accounts = privateConfig.rubiBitbucketAccounts or { }`, and add the bar widget.
    - Run `nix flake lock --update-input private-config` only after the private commit.
 3. Run `nix flake check --no-build` and build `homeConfigurations."diego@rubi".activationPackage` and the rubi toplevel.
